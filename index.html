@@ -3,46 +3,102 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Official website of Subho Karanga — content creator sharing vlogs, cinematic videos and nature content.">
-  <title>Subho Karanga | Official</title>
+  <meta name="theme-color" content="#101712">
+  <meta name="description" content="The official creator portfolio of Subho Karanga — Hindi vlogs, cinematic nature videos and short-form content.">
+  <title>Subho Karanga | Content Creator</title>
   <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: #101820; color: #f5f7fa; }
-    main { min-height: 100vh; display: grid; place-items: center; padding: 32px 18px; }
-    .card { width: min(100%, 880px); overflow: hidden; border-radius: 24px; background: #1a2732; box-shadow: 0 18px 55px #0008; }
-    .hero { display: grid; grid-template-columns: 1fr 1fr; }
-    .photo { width: 100%; height: 100%; min-height: 460px; object-fit: cover; object-position: center 35%; }
-    .content { padding: clamp(26px, 5vw, 52px); display: flex; flex-direction: column; justify-content: center; }
-    .tag { color: #7dd3fc; text-transform: uppercase; letter-spacing: .16em; font-size: 12px; font-weight: bold; }
-    h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.02; margin: 14px 0; }
-    p { color: #c7d2dc; line-height: 1.7; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-    .links a { color: #08131b; background: #7dd3fc; text-decoration: none; font-weight: bold; padding: 12px 17px; border-radius: 999px; }
-    .links a:hover { background: #bae6fd; }
-    footer { text-align: center; padding: 18px; color: #9fb0bd; font-size: 13px; }
-    @media (max-width: 680px) { .hero { grid-template-columns: 1fr; } .photo { min-height: 380px; max-height: 520px; } }
+    :root{--bg:#0b110e;--panel:#141e18;--panel2:#1b2920;--text:#f4f7f2;--muted:#b4c0b5;--lime:#c6f36a;--line:#ffffff18}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 75% 0%,#263a2b 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{font-weight:850;letter-spacing:.02em;font-size:18px}.brand span{color:var(--lime)}
+    nav{display:flex;gap:26px}nav a{text-decoration:none;color:var(--muted);font-size:14px}nav a:hover{color:var(--lime)}
+    .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:58px;align-items:center;padding:68px 0 76px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 16px var(--lime)}
+    h1{font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-.065em;margin:20px 0 22px}
+    h1 span{color:var(--lime)}
+    .intro{max-width:520px;color:var(--muted);font-size:17px;line-height:1.8;margin:0}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:999px;text-decoration:none;font-weight:750;font-size:14px;transition:.2s}
+    .btn.primary{background:var(--lime);color:#14200e}.btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 26px #c6f36a33}
+    .btn.secondary{border:1px solid #ffffff30;color:var(--text)}.btn.secondary:hover{border-color:var(--lime);color:var(--lime)}
+    .portrait-shell{position:relative;max-width:440px;margin-left:auto;width:100%;padding:12px;border:1px solid #ffffff20;border-radius:30px;background:linear-gradient(145deg,#ffffff14,#ffffff03);box-shadow:0 30px 90px #0008}
+    .portrait-shell:before{content:"";position:absolute;inset:22px -18px -18px 22px;border:1px solid #c6f36a55;border-radius:30px;z-index:-1}
+    .portrait{display:block;width:100%;height:550px;object-fit:cover;object-position:center 36%;border-radius:21px;filter:saturate(.92)}
+    .photo-label{position:absolute;left:-20px;bottom:34px;background:var(--lime);color:#172112;padding:12px 17px;border-radius:12px;font-weight:850;font-size:12px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 30px #0006}
+    section.block{padding:58px 0;border-top:1px solid var(--line)}
+    .section-kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);font-weight:800}
+    h2{font-size:clamp(30px,4vw,43px);letter-spacing:-.045em;margin:12px 0 14px}
+    .section-copy{max-width:650px;color:var(--muted);line-height:1.8;margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+    .card{padding:25px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,var(--panel2),var(--panel));min-height:175px}
+    .num{color:var(--lime);font-size:12px;font-weight:850;letter-spacing:.15em}.card h3{margin:20px 0 8px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+    .socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.socials a{display:flex;align-items:center;gap:10px;padding:14px 17px;border:1px solid var(--line);border-radius:13px;text-decoration:none;background:#ffffff08;font-weight:700}.socials a:hover{border-color:var(--lime);color:var(--lime)}.socials small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px}
+    .collab{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px;border:1px solid #c6f36a55;border-radius:20px;background:linear-gradient(110deg,#c6f36a15,#ffffff05)}
+    .collab h2{margin:0 0 8px}.collab p{margin:0;color:var(--muted);line-height:1.7}
+    footer{padding:25px 0 35px;color:#8e9b90;font-size:12px;display:flex;justify-content:space-between;gap:15px}
+    @media(max-width:760px){nav{gap:14px}nav a{font-size:12px}.hero{grid-template-columns:1fr;gap:38px;padding:48px 0 58px}.portrait-shell{max-width:430px;margin:0 auto}.portrait{height:min(115vw,520px)}.cards{grid-template-columns:1fr}.collab{align-items:flex-start;flex-direction:column}}
+    @media(max-width:430px){.wrap{width:min(100% - 28px,1120px)}header{height:66px}.brand{font-size:16px}nav{gap:10px}nav a{font-size:11px}.intro{font-size:15px}.photo-label{left:-8px}}
   </style>
 </head>
 <body>
+  <header class="wrap">
+    <a class="brand" href="#home" style="text-decoration:none">SUBHO<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="#about">About</a><a href="#content">Content</a><a href="#connect">Connect</a></nav>
+  </header>
   <main>
-    <section class="card">
-      <div class="hero">
-        <img class="photo" src="assets/profile.jpg" alt="Subho Karanga">
-        <div class="content">
-          <div class="tag">Official Website</div>
-          <h1>Subho<br>Karanga</h1>
-          <p>Hi, I’m Subho Karanga — a content creator passionate about vlogging, cinematic videos and nature. Follow my journey and explore my latest content.</p>
-          <div class="links">
-            <a href="https://youtube.com/@yoursai46" target="_blank" rel="noopener">YouTube</a>
-            <a href="https://www.instagram.com/subify_4799/" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://www.facebook.com/share/1JGo3uunrT/" target="_blank" rel="noopener">Facebook</a>
-          </div>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Official Creator Portfolio</div>
+        <h1>Hi, I'm<br><span>Subho Karanga.</span></h1>
+        <p class="intro">I’m a content creator sharing Hindi vlogs, cinematic moments and the beauty of nature. Welcome to my creative space — follow along and be part of the journey.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://youtube.com/@yoursai46" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+          <a class="btn secondary" href="#connect">Let's Connect</a>
         </div>
       </div>
-      <footer>© <span id="year"></span> Subho Karanga</footer>
-    </section>
+      <div class="portrait-shell">
+        <img class="portrait" src="assets/profile.jpg" alt="Subho Karanga standing beside his motorcycle on a tree-lined road">
+        <div class="photo-label">Create · Explore · Inspire</div>
+      </div>
+    </div>
+
+    <section class="block" id="about"><div class="wrap">
+      <div class="section-kicker">A little about me</div>
+      <h2>Stories, scenes &amp; real moments.</h2>
+      <p class="section-copy">I’m Subho Karanga. I enjoy creating videos that capture everyday experiences, memorable journeys and beautiful natural scenes. Through my content, I want to keep learning, exploring and connecting with people.</p>
+    </div></section>
+
+    <section class="block" id="content"><div class="wrap">
+      <div class="section-kicker">What I create</div>
+      <h2>My kind of content.</h2>
+      <div class="cards">
+        <article class="card"><div class="num">01 / VLOGS</div><h3>Hindi Vlogs</h3><p>Everyday life, experiences and moments worth sharing.</p></article>
+        <article class="card"><div class="num">02 / CINEMATIC</div><h3>Cinematic Videos</h3><p>Creative shots, visual storytelling and beautiful scenes.</p></article>
+        <article class="card"><div class="num">03 / NATURE</div><h3>Nature &amp; Travel</h3><p>Exploring outdoor places and capturing the beauty around us.</p></article>
+      </div>
+    </div></section>
+
+    <section class="block" id="connect"><div class="wrap">
+      <div class="section-kicker">Follow the journey</div>
+      <h2>Let's connect.</h2>
+      <p class="section-copy">Find my latest videos and updates on my social platforms.</p>
+      <div class="socials">
+        <a href="https://youtube.com/@yoursai46" target="_blank" rel="noopener"><span>▶</span><span>YouTube<small>@YourSai46</small></span></a>
+        <a href="https://www.instagram.com/subify_4799/" target="_blank" rel="noopener"><span>◎</span><span>Instagram<small>@subify_4799</small></span></a>
+        <a href="https://www.facebook.com/share/1JGo3uunrT/" target="_blank" rel="noopener"><span>f</span><span>Facebook<small>Subho Karanga</small></span></a>
+      </div>
+      <div class="collab" style="margin-top:32px">
+        <div><h2>Work with me</h2><p>For brand promotions and collaborations, send me a message on Instagram.</p></div>
+        <a class="btn primary" href="https://www.instagram.com/subify_4799/" target="_blank" rel="noopener">Discuss a Collaboration ↗</a>
+      </div>
+    </div></section>
   </main>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <footer class="wrap"><span>© <span id="year"></span> Subho Karanga. All rights reserved.</span><span>Made with creativity.</span></footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body>
 </html>
